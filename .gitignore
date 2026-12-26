@@ -48,3 +48,6 @@ next-env.d.ts
 
 # Files Cowork moved aside instead of deleting; safe to remove.
 _to_delete/
+
+# Local automation keys (Vercel, GitHub, …). Never commit.
+.automation.env
