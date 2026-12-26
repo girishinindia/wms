@@ -26,6 +26,7 @@ import {
   resetPasswordRequestSchema,
   resetPasswordResponseSchema,
   sessionResponseSchema,
+  authStatusResponseSchema,
 } from "@/lib/validation/api-auth";
 import {
   approveImporterRequestSchema,
@@ -497,6 +498,19 @@ authPath({
     "no permissions\" are different states.",
   response: sessionResponseSchema,
   responses: { 401: errorResponse("No valid session cookie.") },
+});
+
+authPath({
+  path: "/api/v1/auth/status",
+  operationId: "getAuthStatus",
+  method: "get",
+  summary: "Whether the caller is signed in",
+  description:
+    "Always 200 with `{ signedIn }`. For a page that only needs to know " +
+    "whether to say \"Sign in\" or \"Dashboard\": a signed-out visitor is " +
+    "not an error, so it should not show up as a failed request. Use " +
+    "`/auth/session` for the user and their permissions.",
+  response: authStatusResponseSchema,
 });
 
 registry.registerPath({

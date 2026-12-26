@@ -229,6 +229,11 @@ export const sessionResponseSchema = z
   })
   .openapi("SessionResponse");
 
+// ── GET /api/v1/auth/status ───────────────────────────────────────
+export const authStatusResponseSchema = z
+  .object({ signedIn: z.boolean() })
+  .openapi("AuthStatusResponse");
+
 // ── POST /api/v1/auth/password/forgot ─────────────────────────────
 /**
  * Both, not either.
